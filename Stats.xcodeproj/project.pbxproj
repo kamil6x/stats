@@ -106,6 +106,8 @@
 		8B3025000000000000000003 /* Bluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A11AACF266FD77F000C1C05 /* Bluetooth.framework */; };
 		8B3679000000000000000001 /* Disk.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AF9EE0224648751005D2270 /* Disk.framework */; };
 		8B3679000000000000000002 /* Disk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3679000000000000000003 /* Disk.swift */; };
+		7A11FA57000000000000000C /* Power.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA57000000000000000B /* Power.swift */; };
+		7A11FA57000000000000000D /* Sensors.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AE29AD5249A50350071B02D /* Sensors.framework */; };
 		9A045EB72594F8D100ED58F2 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A045EB62594F8D100ED58F2 /* Dashboard.swift */; };
 		9A11AAD6266FD77F000C1C05 /* Bluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A11AACF266FD77F000C1C05 /* Bluetooth.framework */; };
 		9A11AAD7266FD77F000C1C05 /* Bluetooth.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 9A11AACF266FD77F000C1C05 /* Bluetooth.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -222,6 +224,7 @@
 		7A11FA570000000000000002 /* power_main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000001 /* power_main.swift */; };
 		7A11FA570000000000000004 /* power_reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000003 /* power_reader.swift */; };
 		7A11FA570000000000000006 /* power_popup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000005 /* power_popup.swift */; };
+		7A11FA57000000000000000A /* power_throttle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000009 /* power_throttle.swift */; };
 		7A11FA570000000000000008 /* power-config.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000007 /* power-config.plist */; };
 		9AEBBE4D28D773430082A6A1 /* Dot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AEBBE4C28D773430082A6A1 /* Dot.swift */; };
 		9AF9EE0924648751005D2270 /* Disk.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AF9EE0224648751005D2270 /* Disk.framework */; };
@@ -650,6 +653,7 @@
 		7A19DAE52552C326001B192F /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8B3025000000000000000002 /* Bluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bluetooth.swift; sourceTree = "<group>"; };
 		8B3679000000000000000003 /* Disk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Disk.swift; sourceTree = "<group>"; };
+		7A11FA57000000000000000B /* Power.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Power.swift; sourceTree = "<group>"; };
 		9068FE5F25AC4516006FCAA6 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9585D8482830523E007EC0D7 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9733417025C7340700BD4D9C /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -778,6 +782,7 @@
 		7A11FA570000000000000001 /* power_main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = power_main.swift; path = Modules/Sensors/power_main.swift; sourceTree = SOURCE_ROOT; };
 		7A11FA570000000000000003 /* power_reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = power_reader.swift; path = Modules/Sensors/power_reader.swift; sourceTree = SOURCE_ROOT; };
 		7A11FA570000000000000005 /* power_popup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = power_popup.swift; path = Modules/Sensors/power_popup.swift; sourceTree = SOURCE_ROOT; };
+		7A11FA570000000000000009 /* power_throttle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = power_throttle.swift; path = Modules/Sensors/power_throttle.swift; sourceTree = SOURCE_ROOT; };
 		7A11FA570000000000000007 /* power-config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; name = "power-config.plist"; path = "Modules/Sensors/power-config.plist"; sourceTree = SOURCE_ROOT; };
 		9AE29AF9249A53780071B02D /* readers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = readers.swift; path = Modules/Sensors/readers.swift; sourceTree = SOURCE_ROOT; };
 		9AEBBE4C28D773430082A6A1 /* Dot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dot.swift; sourceTree = "<group>"; };
@@ -917,6 +922,7 @@
 			files = (
 				8B3025000000000000000003 /* Bluetooth.framework in Frameworks */,
 				8B3679000000000000000001 /* Disk.framework in Frameworks */,
+				7A11FA57000000000000000D /* Sensors.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1331,6 +1337,7 @@
 				369463B2B7EA4AF0A895A9B6 /* Kit.swift */,
 				8B3025000000000000000002 /* Bluetooth.swift */,
 				8B3679000000000000000003 /* Disk.swift */,
+				7A11FA57000000000000000B /* Power.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -1389,6 +1396,7 @@
 				7A11FA570000000000000001 /* power_main.swift */,
 				7A11FA570000000000000003 /* power_reader.swift */,
 				7A11FA570000000000000005 /* power_popup.swift */,
+				7A11FA570000000000000009 /* power_throttle.swift */,
 				7A11FA570000000000000007 /* power-config.plist */,
 				5CF2211A2B1F8CEF006C583F /* notifications.swift */,
 				9AE29AEC249A50960071B02D /* Info.plist */,
@@ -2408,6 +2416,7 @@
 				4A05F9BD83C04F70BFFF7F37 /* Kit.swift in Sources */,
 				8B3025000000000000000001 /* Bluetooth.swift in Sources */,
 				8B3679000000000000000002 /* Disk.swift in Sources */,
+				7A11FA57000000000000000C /* Power.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2446,6 +2455,7 @@
 				7A11FA570000000000000002 /* power_main.swift in Sources */,
 				7A11FA570000000000000004 /* power_reader.swift in Sources */,
 				7A11FA570000000000000006 /* power_popup.swift in Sources */,
+				7A11FA57000000000000000A /* power_throttle.swift in Sources */,
 				9A58DE9E24B363D800716A9F /* popup.swift in Sources */,
 				9AE29AF3249A51D70071B02D /* main.swift in Sources */,
 				9A58DEA024B363F300716A9F /* settings.swift in Sources */,

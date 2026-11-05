@@ -14,6 +14,7 @@ import Kit
 public class Power: Module {
     private let popupView: PowerPopup = PowerPopup()
     private var reader: PowerReader? = nil
+    private var throttle = ThrottleDetector()
 
     private var textValue: String {
         Store.shared.string(key: "\(self.name)_textWidgetValue", defaultValue: "$power W")
@@ -44,6 +45,11 @@ public class Power: Module {
         guard self.enabled else { return }
 
         self.popupView.callback(snapshot)
+
+        let pClusters = snapshot.clusters.filter { $0.type == .performance }.map { $0.frequency }
+        if self.throttle.update(elevated: ThrottleDetector.pressureElevated(), pClusterMHz: pClusters) {
+            ThrottleDetector.notify()
+        }
 
         let package = snapshot.packagePower ?? 0
         self.menuBar.widgets.filter { $0.isActive }.forEach { (w: SWidget) in
