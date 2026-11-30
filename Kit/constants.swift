@@ -62,6 +62,7 @@ public enum ModuleType: Int {
     case clock
     case remote
     case power
+    case cpuFrequency
 
     case combined
     
@@ -78,6 +79,7 @@ public enum ModuleType: Int {
         case .clock: return "Clock"
         case .remote: return "Remote"
         case .power: return "Power"
+        case .cpuFrequency: return "CPU Frequency"
         case .combined: return ""
         }
     }

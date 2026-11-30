@@ -30,6 +30,7 @@ var modules: [Module] = [
     Disk(),
     Sensors(),
     Power(),
+    CPUFrequency(),
     Network(),
     Battery(),
     Bluetooth(),
@@ -68,6 +69,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         if let idx = CommandLine.arguments.firstIndex(of: "--render-power-popup"), CommandLine.arguments.indices.contains(idx + 1) {
             _ = NSApplication.shared
             renderPowerPopup(prefix: CommandLine.arguments[idx + 1])
+            exit(0)
+        }
+        // same idea for the CPU Frequency menu-bar widget (INFRA-191)
+        if let idx = CommandLine.arguments.firstIndex(of: "--render-cpufreq-widget"), CommandLine.arguments.indices.contains(idx + 1) {
+            _ = NSApplication.shared
+            renderCPUFrequencyWidget(prefix: CommandLine.arguments[idx + 1])
             exit(0)
         }
         // same, but sampling the machine's REAL readers for N seconds first

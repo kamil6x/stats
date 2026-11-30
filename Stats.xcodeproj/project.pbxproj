@@ -226,6 +226,7 @@
 		7A11FA570000000000000006 /* power_popup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000005 /* power_popup.swift */; };
 		7A11FA57000000000000000A /* power_throttle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000009 /* power_throttle.swift */; };
 		7A11FA570000000000000008 /* power-config.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000007 /* power-config.plist */; };
+		7A11FA570000000000000011 /* cpufreq-config.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7A11FA570000000000000010 /* cpufreq-config.plist */; };
 		9AEBBE4D28D773430082A6A1 /* Dot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AEBBE4C28D773430082A6A1 /* Dot.swift */; };
 		9AF9EE0924648751005D2270 /* Disk.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AF9EE0224648751005D2270 /* Disk.framework */; };
 		9AF9EE0A24648751005D2270 /* Disk.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 9AF9EE0224648751005D2270 /* Disk.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -784,6 +785,7 @@
 		7A11FA570000000000000005 /* power_popup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = power_popup.swift; path = Modules/Sensors/power_popup.swift; sourceTree = SOURCE_ROOT; };
 		7A11FA570000000000000009 /* power_throttle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = power_throttle.swift; path = Modules/Sensors/power_throttle.swift; sourceTree = SOURCE_ROOT; };
 		7A11FA570000000000000007 /* power-config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; name = "power-config.plist"; path = "Modules/Sensors/power-config.plist"; sourceTree = SOURCE_ROOT; };
+		7A11FA570000000000000010 /* cpufreq-config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; name = "cpufreq-config.plist"; path = "Modules/Sensors/cpufreq-config.plist"; sourceTree = SOURCE_ROOT; };
 		9AE29AF9249A53780071B02D /* readers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = readers.swift; path = Modules/Sensors/readers.swift; sourceTree = SOURCE_ROOT; };
 		9AEBBE4C28D773430082A6A1 /* Dot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dot.swift; sourceTree = "<group>"; };
 		9AF9EE0224648751005D2270 /* Disk.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Disk.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1398,6 +1400,7 @@
 				7A11FA570000000000000005 /* power_popup.swift */,
 				7A11FA570000000000000009 /* power_throttle.swift */,
 				7A11FA570000000000000007 /* power-config.plist */,
+				7A11FA570000000000000010 /* cpufreq-config.plist */,
 				5CF2211A2B1F8CEF006C583F /* notifications.swift */,
 				9AE29AEC249A50960071B02D /* Info.plist */,
 				9AE29AF4249A52870071B02D /* config.plist */,
@@ -2141,6 +2144,7 @@
 			files = (
 				9AE29AF6249A52B00071B02D /* config.plist in Resources */,
 				7A11FA570000000000000008 /* power-config.plist in Resources */,
+				7A11FA570000000000000011 /* cpufreq-config.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

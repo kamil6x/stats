@@ -675,3 +675,55 @@ private func writePopupRenders(_ popup: PowerPopup, prefix: String) {
         }
     }
 }
+
+// Draws the CPU Frequency menu-bar widgets (line chart + bar + mini) with a synthetic
+// full-speed -> parked -> recovery sequence into PNGs, so the widget can be reviewed
+// without launching the app (INFRA-191). 4 GHz = 1.0.
+public func renderCPUFrequencyWidget(prefix: String) {
+    var values: [Double] = []
+    for i in 0..<60 {
+        let v: Double
+        switch i {
+        case 0..<25: v = 0.96 + 0.04 * sin(Double(i) / 3)   // all P clusters near 4 GHz
+        case 25..<40: v = 0.0                               // ROD-4: P clusters parked
+        default: v = 0.6 + 0.4 * Double(i - 40) / 20        // recovery
+        }
+        values.append(min(max(v, 0), 1))
+    }
+
+    let line = LineChart(title: "CPU Frequency", config: ["Color": "systemAccent"] as NSDictionary)
+    values.forEach { line.setValue($0) }
+    let bar = BarChart(title: "CPU Frequency", config: nil)
+    bar.setValue([[ColorValue(values[20])]])
+    let mini = Mini(title: "CPU Frequency", config: nil)
+    mini.setValue(values[20])
+
+    let pad: CGFloat = 8
+    var x = pad
+    let container = NSView(frame: NSRect(x: 0, y: 0, width: 240, height: Constants.Widget.height + 2 * pad))
+    container.wantsLayer = true
+    for w in [line, bar, mini] as [NSView] {
+        w.setFrameOrigin(NSPoint(x: x, y: pad))
+        container.addSubview(w)
+        x += w.frame.width + 16
+    }
+    container.setFrameSize(NSSize(width: x + pad, height: container.frame.height))
+
+    let window = NSWindow(contentRect: container.frame, styleMask: .borderless, backing: .buffered, defer: false)
+    window.contentView = container
+
+    for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", NSAppearance.Name.darkAqua)] {
+        window.appearance = NSAppearance(named: appearance)
+        container.appearance = NSAppearance(named: appearance)
+        container.effectiveAppearance.performAsCurrentDrawingAppearance {
+            container.layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
+        }
+        container.layoutSubtreeIfNeeded()
+        container.needsDisplay = true
+        guard let rep = container.bitmapImageRepForCachingDisplay(in: container.bounds) else { continue }
+        container.cacheDisplay(in: container.bounds, to: rep)
+        if let png = rep.representation(using: .png, properties: [:]) {
+            try? png.write(to: URL(fileURLWithPath: "\(prefix)-\(name).png"))
+        }
+    }
+}
