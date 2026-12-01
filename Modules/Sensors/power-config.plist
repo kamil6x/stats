@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>Name</key>
-	<string>Power</string>
+	<string>CPU Frequency</string>
 	<key>State</key>
 	<true/>
 	<key>Symbol</key>
-	<string>bolt</string>
+	<string>gauge</string>
 	<key>Settings</key>
 	<dict>
 		<key>popup</key>
@@ -15,19 +15,42 @@
 	</dict>
 	<key>Widgets</key>
 	<dict>
-		<key>label</key>
+		<key>line_chart</key>
 		<dict>
+			<key>Color</key>
+			<string>systemAccent</string>
 			<key>Default</key>
 			<true/>
 			<key>Order</key>
 			<integer>0</integer>
+		</dict>
+		<key>bar_chart</key>
+		<dict>
+			<key>Default</key>
+			<false/>
+			<key>Order</key>
+			<integer>1</integer>
+		</dict>
+		<key>mini</key>
+		<dict>
+			<key>Default</key>
+			<false/>
+			<key>Order</key>
+			<integer>2</integer>
+		</dict>
+		<key>label</key>
+		<dict>
+			<key>Default</key>
+			<false/>
+			<key>Order</key>
+			<integer>3</integer>
 		</dict>
 		<key>text</key>
 		<dict>
 			<key>Default</key>
 			<false/>
 			<key>Order</key>
-			<integer>1</integer>
+			<integer>4</integer>
 		</dict>
 	</dict>
 </dict>

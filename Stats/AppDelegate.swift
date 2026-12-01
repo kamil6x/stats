@@ -30,7 +30,6 @@ var modules: [Module] = [
     Disk(),
     Sensors(),
     Power(),
-    CPUFrequency(),
     Network(),
     Battery(),
     Bluetooth(),

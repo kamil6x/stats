@@ -40,11 +40,6 @@ public struct PowerSnapshot: Codable {
 }
 
 public class PowerReader: Reader<PowerSnapshot> {
-    // when true the reader subscribes to the cluster-frequency channels only: no power rails,
-    // no temperatures, no utilization and no macmon child. The CPU Frequency module uses this,
-    // so a second instance can never spawn a second `macmon pipe` (INFRA-191).
-    public var frequencyOnly: Bool { false }
-
     private var channels: CFMutableDictionary? = nil
     private var subscription: IOReportSubscriptionRef? = nil
     private var prev: (samples: CFDictionary, time: TimeInterval)? = nil
@@ -84,14 +79,6 @@ public class PowerReader: Reader<PowerSnapshot> {
             self.callback(PowerSnapshot())
             return
         }
-        if self.frequencyOnly {
-            if let delta = self.sampleDelta() {
-                self.parseFrequencies(delta.samples, into: &snapshot)
-            }
-            self.callback(snapshot)
-            return
-        }
-
         if let macmon = self.macmon.latest() {
             snapshot.cpuPower = macmon.cpu
             snapshot.gpuPower = macmon.gpu
@@ -127,12 +114,10 @@ public class PowerReader: Reader<PowerSnapshot> {
     // MARK: - IOReport
 
     private func getChannels() -> CFMutableDictionary? {
-        let channelNames: [(String, String?)] = self.frequencyOnly
-            ? [("CPU Stats", "CPU Complex Performance States")]
-            : [
-                ("Energy Model", nil),
-                ("CPU Stats", "CPU Complex Performance States")
-            ]
+        let channelNames: [(String, String?)] = [
+            ("Energy Model", nil),
+            ("CPU Stats", "CPU Complex Performance States")
+        ]
 
         var channels: [CFDictionary] = []
         for (gname, sname) in channelNames {
@@ -469,11 +454,4 @@ internal class MacmonPipe {
             self.process = nil
         }
     }
-}
-
-// MARK: - CPU Frequency module reader (INFRA-191)
-
-// cluster frequencies only: no power rails, no temperatures, no macmon child
-public class ClusterFrequencyReader: PowerReader {
-    public override var frequencyOnly: Bool { true }
 }
